@@ -1,6 +1,6 @@
 /* KT-Scan service worker — keeps the app available offline.
    Pages: network-first (so updates arrive when online), everything else: cache-first. */
-const VERSION = 'kt-scan-20261223-3797cc6';   // build.py stamps this, so every new upload replaces the old cache
+const VERSION = 'kt-scan-20261224-f09fa62';   // build.py stamps this, so every new upload replaces the old cache
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting()));
